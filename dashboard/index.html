@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — protocols with no token, ranked by launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <p class="eyebrow">TOKEN LAUNCH RADAR &middot; DEFI LLAMA SNAPSHOT <span id="asOf"></span></p>
+      <h1>Which protocol launches the next big token?</h1>
+      <p class="lede">Every protocol in the snapshot that <strong>records no token</strong>, ranked by what its token would be worth if it launched today. The value is the radar&rsquo;s own claim, computed from the snapshot&rsquo;s own figures — never a hardcoded list of names.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="method" id="method"></div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Filter and sort the board">
+    <label>Search <input id="q" type="search" placeholder="Name or slug…" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Status <select id="status">
+      <option value="">All protocols</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="pre-token">Pre-token, below the floor</option>
+      <option value="unlikely">Unlikely to launch</option>
+    </select></label>
+    <label>Sort by <select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="rank">Rank</option>
+    </select></label>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section class="detail" id="detail" hidden></section>
+
+  <section class="board-wrap">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th class="num">Rank</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th class="num">TVL</th>
+          <th class="num">7-day</th>
+          <th class="num">Implied value</th>
+          <th class="num">Launch odds</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches this filter. Clear the search or pick another category.</p>
+  </section>
+
+  <section class="notes">
+    <h2>How to read this board</h2>
+    <ul>
+      <li><strong>Watchlist</strong> — the 40 protocols the snapshot&rsquo;s own rule kept: at least $50M TVL, no token recorded, and not a wrapped, staked or bridged product of a token that already trades.</li>
+      <li><strong>Pre-token</strong> — records no token but sits below the $50M floor, or is held back by a check the snapshot does not show, such as a parent protocol.</li>
+      <li><strong>Unlikely to launch</strong> — a centralised exchange, a bridge, or a liquid-staking product: its TVL is custodial or a wrapped form of an asset that already trades. It stays on the board, ranked low, with the reason stated — a radar that hides its misses is not a radar.</li>
+      <li><strong>&ldquo;Records no token&rdquo; is not proof it has none.</strong> A protocol on this board may still hold a token its DefiLlama record does not carry. This board never predicts whether or when a token is issued.</li>
+      <li>Farm plans are the radar&rsquo;s own steps, written from each protocol&rsquo;s category and chains. Costs are gas estimates for one transaction on that chain; check the protocol&rsquo;s own docs before sending money.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Token Launch Radar — built from a sealed DefiLlama snapshot of <span id="footCount"></span> protocols. Source: DefiLlama public API. Implied values are this radar&rsquo;s claim, not a price and not investment advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
